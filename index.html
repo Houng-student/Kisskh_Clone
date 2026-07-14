@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+</head>
+<style>
+    body{
+        background-color: rgb(65, 65, 65);
+    }
+    header{
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 10vh;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        background: rgb(46, 46, 46);
+        padding: 0 30px;
+        z-index: 1000;
+    }
+    header img{
+        width: 70px;
+        height: 70px;
+        object-fit: cover;
+    }
+    header .top-bar {
+        width: auto;
+        height: auto;
+        display: flex;
+        list-style: none;
+        text-decoration: none;
+        gap: 5px;
+    }
+    .top-bar a{
+        text-decoration: none;
+        list-style: none;
+        padding: 8px;
+        color: rgb(255, 255, 255);
+        font-size: 16px;
+        justify-content: center;
+        
+    }
+    .top-bar .btn{
+        background-color: none;
+        border: 1px solid black;
+    }
+    .top-bar .home{
+        border-radius: 8px;
+        background-color: rgb(98, 98, 98);
+    }
+    .top-bar  #icon{
+        color: white;
+    }
+    .image{
+    margin-top: 10vh; 
+    position: relative;
+    z-index: 1;
+    }
+    .image .box-image{
+        background-repeat: repeat-x;
+    }
+    .scroll-container {
+            width: 100%;
+            overflow-x: auto;
+            white-space: nowrap;
+            padding: 10px 0;
+            scrollbar-width: none; /* Hides scrollbar on Firefox */
+        }
+        .scroll-container::-webkit-scrollbar {
+            display: none; /* Hides scrollbar on Chrome, Safari, and Opera */
+        }
+        .product-card-row {
+            display: flex;
+            flex-wrap: nowrap;
+            gap: 15px;
+        }
+
+        
+        .movie-card {
+            flex: 0 0 auto;
+            width: 210px; 
+            background-color: #2b2b2b;
+            border-radius: 4px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+        .movie-card img {
+            width: 100%;
+            height: 280px; 
+            object-fit: cover;
+        }
+        .movie-card .card-title {
+            color: #ffffff;
+            font-size: 15px;
+            padding: 10px;
+            margin: 0;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis; 
+        }
+
+        
+        .section-title {
+            color: white;
+            font-size: 22px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .section-title i {
+            font-size: 16px;
+            margin-left: 5px;
+            color: #ccc;
+        }
+    @media screen and (max-width: 576px) {
+        .hero-section .box-image .item-image img {
+            height: 35vh;
+            object-fit: cover;
+        }
+    }
+
+    @media screen and (min-width: 768px) and (max-width: 1279px) {
+        .hero-section .box-image .item-image img {
+            height: 40vh;
+            object-fit: cover;
+        }
+    }
+
+    @media screen and (min-width: 1280px) {
+        .hero-section .box-image .item-image img {
+            height: 80vh;
+            object-fit: cover;
+        }
+    }
+</style>
+<body class="w-100 vh-100 p-5 p-lg-1">
+    <header class="container-fluid d-flex justify-content-between align-items-center px-5">
+        <img src="../Project/image/movie.png" alt="Logo">
+
+        <div class="top-bar d-flex align-items-center ">
+            <div class="p-2 home">
+                <i class="fa-solid fa-house" id="icon"></i>
+                <a href="#" class="active  ">Home</a>
+            </div>
+            <div class="p-2">
+                <i class="fa-solid fa-circle-question" id="icon"></i>
+                <a href="#">FAQ</a>
+            </div>
+            <div class="p-2">
+                <i class="fa-solid fa-align-right" id="icon"></i>
+                <a href="#">Requiest Drama</a>
+            </div>
+            <div class="p-2">
+                <i class="fa-solid fa-fill" id="icon"></i>
+                <a href="#">Theme</a>
+            </div>
+            <div class="p-2">
+                <i class="fa-brands fa-youtube" id="icon"></i>
+                <a href="#">Explore</a>
+            </div>
+            <div class="p-2">
+                <i class="fa-solid fa-magnifying-glass" id="icon"></i>
+                <a href="#">Search</a>
+            </div>
+            <a href="#" class="btn">Sign In</a>
+        </div>
+    </header>
+    <div class="image">
+
+        <div id="carouselExampleInterval" class="carousel hero-section slide " data-bs-ride="carousel">
+            <div class="carousel-inner box-image">
+                <div class="carousel-item active item-image" data-bs-interval="10000">
+                    <img src="https://i.pinimg.com/736x/06/61/62/066162a1d42bd16dc6be07774350689a.jpg" class="d-block w-100" alt="...">
+                </div>
+                <div class="carousel-item item-image" data-bs-interval="2000">
+                    <img src="https://i.pinimg.com/1200x/c1/0e/6c/c10e6c36d430641b029a2755a852f8c7.jpg" class="d-block w-100" alt="...">
+                </div>
+                <div class="carousel-item item-image">
+                    <img src="https://i.pinimg.com/736x/bf/02/79/bf02791688ce410f4303ce975c154846.jpg" class="d-block w-100" alt="...">
+                </div>
+                <div class="carousel-item active item-image" data-bs-interval="10000">
+                    <img src="https://i.pinimg.com/736x/38/2e/32/382e32494cc21189e787625d0ad6e865.jpg" class="d-block w-100" alt="...">
+                </div>
+                <div class="carousel-item item-image" data-bs-interval="2000">
+                    <img src="https://i.pinimg.com/736x/11/10/e9/1110e9afcc7a710d9489e3b4616d3580.jpg" class="d-block w-100" alt="...">
+                </div>
+                <div class="carousel-item item-image">
+                    <img src="https://i.pinimg.com/736x/b3/9f/94/b39f94c8c2294886bca1ca430fb7965f.jpg" class="d-block w-100" alt="...">
+                </div>
+            </div>
+            <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleInterval" data-bs-slide="prev">
+                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Previous</span>
+            </button>
+            <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleInterval" data-bs-slide="next">
+                <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Next</span>
+            </button>
+        </div>
+    </div>
+    <!-- <div>
+        <h3 class="mt-3 text-white ms-5">Continou watching</h3>
+        <p class="text-white text-center mt-3">Sign in now to save your watch history</p>
+        <h3 class="mt-3 text-white ms-5">Lastest Update ></h3>
+    </div> -->
+    <div class="px-3 mt-4">
+        <h3 class="text-white fs-4 fw-normal mb-1">Continue watching</h3>
+        <p class="text-secondary text-center my-4 fs-6">Sign in now to save your watch history.</p>
+        
+        <!-- ================= ROW 1: LATEST UPDATE ================= -->
+        <h3 class="section-title mt-4 mb-3">Latest Update <i class="fa-solid fa-chevron-right"></i></h3>
+
+        <!-- This container handles scrolling ONLY for the first row -->
+        <div class="scroll-container">
+            <div class="product-card-row col-lg-6">
+                <div class="movie-card">
+                    <img src="https://i.pinimg.com/1200x/d9/74/5f/d9745fffa477123b68c76f3a78c5b097.jpg" alt="Drama Poster">
+                    <p class="card-title">Apartment Job (2026)</p>
+                </div>
+                <div class="movie-card">
+                    <img src="https://i.pinimg.com/1200x/11/d8/0b/11d80b4b2e653a7b29f03b0771a6a0e7.jpg" alt="Drama Poster">
+                    <p class="card-title">Love in Sync (2026)</p>
+                </div>
+                <div class="movie-card">
+                    <img src="https://i.pinimg.com/736x/bf/02/79/bf02791688ce410f4303ce975c154846.jpg" alt="Drama Poster">
+                    <p class="card-title">The Husband (2026)</p>
+                </div>
+                <div class="movie-card">
+                    <img src="https://i.pinimg.com/736x/38/2e/32/382e32494cc21189e787625d0ad6e865.jpg" alt="Drama Poster">
+                    <p class="card-title">Key to the Phoenix Heart</p>
+                </div>
+                <div class="movie-card">
+                    <img src="https://i.pinimg.com/1200x/d9/74/5f/d9745fffa477123b68c76f3a78c5b097.jpg" alt="Drama Poster">
+                    <p class="card-title">Apartment Job (2026)</p>
+                </div>
+                <div class="movie-card">
+                    <img src="https://i.pinimg.com/1200x/11/d8/0b/11d80b4b2e653a7b29f03b0771a6a0e7.jpg" alt="Drama Poster">
+                    <p class="card-title">Love in Sync (2026)</p>
+                </div>
+                <div class="movie-card">
+                    <img src="https://i.pinimg.com/736x/bf/02/79/bf02791688ce410f4303ce975c154846.jpg" alt="Drama Poster">
+                    <p class="card-title">The Husband (2026)</p>
+                </div>
+                <div class="movie-card">
+                    <img src="https://i.pinimg.com/736x/38/2e/32/382e32494cc21189e787625d0ad6e865.jpg" alt="Drama Poster">
+                    <p class="card-title">Key to the Phoenix Heart</p>
+                </div>
+            </div>
+        </div>
+
+
+        
+        <h3 class="section-title mt-5 mb-3">Top K-Drama <i class="fa-solid fa-chevron-right"></i></h3>
+
+        <div class="scroll-container">
+            <div class="product-card-row">
+                <div class="movie-card">
+                    <img src="https://i.pinimg.com/736x/30/a5/85/30a58549bcae2231b24ec1e369ddf105.jpg" alt="Drama Poster">
+                    <p class="card-title">Road To Success (2026)</p>
+                </div>
+                <div class="movie-card">
+                    <img src="https://i.pinimg.com/1200x/f5/13/b7/f513b7c2ac5a3a005a4e118307bd746b.jpg" alt="Drama Poster">
+                    <p class="card-title">Goblin (2026)</p>
+                </div>
+                <div class="movie-card">
+                    <img src="https://i.pinimg.com/736x/de/c2/e4/dec2e4e09376c0e4873f996c92876f87.jpg" alt="Drama Poster">
+                    <p class="card-title">Descendants of the Sun</p>
+                </div>
+                <div class="movie-card">
+                    <img src="https://i.pinimg.com/736x/07/dd/ad/07ddad797adc8f00579ce86758d9d8bf.jpg" alt="Drama Poster">
+                    <p class="card-title">King of Donghou</p>
+                </div>
+                <div class="movie-card">
+                    <img src="https://i.pinimg.com/736x/74/ea/84/74ea84f8b19bce9f795ff01ce7b22293.jpg" alt="Drama Poster">
+                    <p class="card-title">Road To Success (2026)</p>
+                </div>
+                <div class="movie-card">
+                    <img src="https://i.pinimg.com/736x/fb/5f/53/fb5f530695a966eee639df97c7c7df57.jpg" alt="Drama Poster">
+                    <p class="card-title">Goblin (2026)</p>
+                </div>
+                <div class="movie-card">
+                    <img src="https://i.pinimg.com/736x/92/21/6e/92216eb952c09dbbaaea8a938a588abd.jpg" alt="Drama Poster">
+                    <p class="card-title">Descendants of the Sun</p>
+                </div>
+                <div class="movie-card">
+                    <img src="https://i.pinimg.com/736x/3d/43/3a/3d433a4aee3d2c35d67a4617e8304c5e.jpg" alt="Drama Poster">
+                    <p class="card-title">King of Donghou</p>
+                </div>
+            </div>
+        </div>
+            <h3 class="section-title mt-5 mb-3">Top C-Drama <i class="fa-solid fa-chevron-right"></i></h3>
+
+            <div class="scroll-container">
+                <div class="product-card-row">
+                    <div class="movie-card">
+                        <img src="https://i.pinimg.com/1200x/fd/91/c6/fd91c6ef6ce43e96801f9b590f5af674.jpg" alt="Drama Poster">
+                        <p class="card-title">Road To Success (2026)</p>
+                    </div>
+                    <div class="movie-card">
+                        <img src="https://i.pinimg.com/736x/dc/64/62/dc6462846ad883df88bf1a33621937e1.jpg" alt="Drama Poster">
+                        <p class="card-title">Goblin (2026)</p>
+                    </div>
+                    <div class="movie-card">
+                        <img src="https://i.pinimg.com/736x/71/79/7b/71797b30f77c8ef36f27c022cb1eada1.jpg" alt="Drama Poster">
+                        <p class="card-title">Descendants of the Sun</p>
+                    </div>
+                    <div class="movie-card">
+                        <img src="https://i.pinimg.com/736x/b3/9f/94/b39f94c8c2294886bca1ca430fb7965f.jpg" alt="Drama Poster">
+                        <p class="card-title">King of Donghou</p>
+                    </div>
+                    <div class="movie-card">
+                        <img src="https://i.pinimg.com/736x/1c/26/df/1c26dfa58543f7c43457dcdfb7b1fa41.jpg" alt="Drama Poster">
+                        <p class="card-title">Road To Success (2026)</p>
+                    </div>
+                    <div class="movie-card">
+                        <img src="https://i.pinimg.com/736x/82/9b/1e/829b1e0aefeee3319d45964a0e360b7b.jpg" alt="Drama Poster">
+                        <p class="card-title">Goblin (2026)</p>
+                    </div>
+                    <div class="movie-card">
+                        <img src="https://i.pinimg.com/736x/71/79/7b/71797b30f77c8ef36f27c022cb1eada1.jpg" alt="Drama Poster">
+                        <p class="card-title">Descendants of the Sun</p>
+                    </div>
+                    <div class="movie-card">
+                        <img src="https://i.pinimg.com/736x/06/b3/be/06b3be440c14456161866d774c310130.jpg" alt="Drama Poster">
+                        <p class="card-title">King of Donghou</p>
+                    </div>
+                </div>
+            </div>
+            <h3 class="section-title mt-5 mb-3">Hollywood <i class="fa-solid fa-chevron-right"></i></h3>
+
+            <div class="scroll-container">
+                <div class="product-card-row">
+                    <div class="movie-card">
+                        <img src="https://i.pinimg.com/1200x/fd/91/c6/fd91c6ef6ce43e96801f9b590f5af674.jpg" alt="Drama Poster">
+                        <p class="card-title">Road To Success (2026)</p>
+                    </div>
+                    <div class="movie-card">
+                        <img src="https://i.pinimg.com/736x/dc/64/62/dc6462846ad883df88bf1a33621937e1.jpg" alt="Drama Poster">
+                        <p class="card-title">Goblin (2026)</p>
+                    </div>
+                    <div class="movie-card">
+                        <img src="https://i.pinimg.com/736x/71/79/7b/71797b30f77c8ef36f27c022cb1eada1.jpg" alt="Drama Poster">
+                        <p class="card-title">Descendants of the Sun</p>
+                    </div>
+                    <div class="movie-card">
+                        <img src="https://i.pinimg.com/736x/b3/9f/94/b39f94c8c2294886bca1ca430fb7965f.jpg" alt="Drama Poster">
+                        <p class="card-title">King of Donghou</p>
+                    </div>
+                    <div class="movie-card">
+                        <img src="https://i.pinimg.com/736x/1c/26/df/1c26dfa58543f7c43457dcdfb7b1fa41.jpg" alt="Drama Poster">
+                        <p class="card-title">Road To Success (2026)</p>
+                    </div>
+                    <div class="movie-card">
+                        <img src="https://i.pinimg.com/736x/82/9b/1e/829b1e0aefeee3319d45964a0e360b7b.jpg" alt="Drama Poster">
+                        <p class="card-title">Goblin (2026)</p>
+                    </div>
+                    <div class="movie-card">
+                        <img src="https://i.pinimg.com/736x/71/79/7b/71797b30f77c8ef36f27c022cb1eada1.jpg" alt="Drama Poster">
+                        <p class="card-title">Descendants of the Sun</p>
+                    </div>
+                    <div class="movie-card">
+                        <img src="https://i.pinimg.com/736x/06/b3/be/06b3be440c14456161866d774c310130.jpg" alt="Drama Poster">
+                        <p class="card-title">King of Donghou</p>
+                    </div>
+                </div>
+            </div>
+            <h3 class="section-title mt-5 mb-3">Anime <i class="fa-solid fa-chevron-right"></i></h3>
+
+            <div class="scroll-container">
+                <div class="product-card-row">
+                    <div class="movie-card">
+                        <img src="https://i.pinimg.com/1200x/fd/91/c6/fd91c6ef6ce43e96801f9b590f5af674.jpg" alt="Drama Poster">
+                        <p class="card-title">Road To Success (2026)</p>
+                    </div>
+                    <div class="movie-card">
+                        <img src="https://i.pinimg.com/736x/dc/64/62/dc6462846ad883df88bf1a33621937e1.jpg" alt="Drama Poster">
+                        <p class="card-title">Goblin (2026)</p>
+                    </div>
+                    <div class="movie-card">
+                        <img src="https://i.pinimg.com/736x/71/79/7b/71797b30f77c8ef36f27c022cb1eada1.jpg" alt="Drama Poster">
+                        <p class="card-title">Descendants of the Sun</p>
+                    </div>
+                    <div class="movie-card">
+                        <img src="https://i.pinimg.com/736x/b3/9f/94/b39f94c8c2294886bca1ca430fb7965f.jpg" alt="Drama Poster">
+                        <p class="card-title">King of Donghou</p>
+                    </div>
+                    <div class="movie-card">
+                        <img src="https://i.pinimg.com/736x/1c/26/df/1c26dfa58543f7c43457dcdfb7b1fa41.jpg" alt="Drama Poster">
+                        <p class="card-title">Road To Success (2026)</p>
+                    </div>
+                    <div class="movie-card">
+                        <img src="https://i.pinimg.com/736x/82/9b/1e/829b1e0aefeee3319d45964a0e360b7b.jpg" alt="Drama Poster">
+                        <p class="card-title">Goblin (2026)</p>
+                    </div>
+                    <div class="movie-card">
+                        <img src="https://i.pinimg.com/736x/71/79/7b/71797b30f77c8ef36f27c022cb1eada1.jpg" alt="Drama Poster">
+                        <p class="card-title">Descendants of the Sun</p>
+                    </div>
+                    <div class="movie-card">
+                        <img src="https://i.pinimg.com/736x/06/b3/be/06b3be440c14456161866d774c310130.jpg" alt="Drama Poster">
+                        <p class="card-title">King of Donghou</p>
+                    </div>
+                </div>
+            <h3 class="section-title mt-5 mb-3">Upcoming <i class="fa-solid fa-chevron-right"></i></h3>
+
+            <div class="scroll-container">
+                <div class="product-card-row">
+                    <div class="movie-card">
+                        <img src="https://i.pinimg.com/1200x/fd/91/c6/fd91c6ef6ce43e96801f9b590f5af674.jpg" alt="Drama Poster">
+                        <p class="card-title">Road To Success (2026)</p>
+                    </div>
+                    <div class="movie-card">
+                        <img src="https://i.pinimg.com/736x/dc/64/62/dc6462846ad883df88bf1a33621937e1.jpg" alt="Drama Poster">
+                        <p class="card-title">Goblin (2026)</p>
+                    </div>
+                    <div class="movie-card">
+                        <img src="https://i.pinimg.com/736x/71/79/7b/71797b30f77c8ef36f27c022cb1eada1.jpg" alt="Drama Poster">
+                        <p class="card-title">Descendants of the Sun</p>
+                    </div>
+                    <div class="movie-card">
+                        <img src="https://i.pinimg.com/736x/b3/9f/94/b39f94c8c2294886bca1ca430fb7965f.jpg" alt="Drama Poster">
+                        <p class="card-title">King of Donghou</p>
+                    </div>
+                    <div class="movie-card">
+                        <img src="https://i.pinimg.com/736x/1c/26/df/1c26dfa58543f7c43457dcdfb7b1fa41.jpg" alt="Drama Poster">
+                        <p class="card-title">Road To Success (2026)</p>
+                    </div>
+                    <div class="movie-card">
+                        <img src="https://i.pinimg.com/736x/82/9b/1e/829b1e0aefeee3319d45964a0e360b7b.jpg" alt="Drama Poster">
+                        <p class="card-title">Goblin (2026)</p>
+                    </div>
+                    <div class="movie-card">
+                        <img src="https://i.pinimg.com/736x/71/79/7b/71797b30f77c8ef36f27c022cb1eada1.jpg" alt="Drama Poster">
+                        <p class="card-title">Descendants of the Sun</p>
+                    </div>
+                    <div class="movie-card">
+                        <img src="https://i.pinimg.com/736x/06/b3/be/06b3be440c14456161866d774c310130.jpg" alt="Drama Poster">
+                        <p class="card-title">King of Donghou</p>
+                    </div>
+                </div>
+            </div>
+            <div class="d-flex gap-3 text-white mt-3">
+                <p>Privacy Policy</p>
+                <p>Term of Service</p>
+            </div>
+        </div>
+    </div>
+    
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+</body>
+</html>
